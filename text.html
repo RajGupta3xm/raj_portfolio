@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raj Gupta | Full Stack Laravel Developer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #32e6e2;
+            --secondary: #7dffb1;
+            --dark: #0e0e18;
+            --darker: #0a0a12;
+            --light: #e4e4ea;
+            --accent: #ff6b9d;
+        }
+        
+        body { 
+            background-color: var(--darker); 
+            color: var(--light); 
+            font-family: 'Fira Code', 'Courier New', monospace;
+            overflow-x: hidden;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px var(--primary);
+        }
+        
+        .terminal { 
+            background-color: var(--dark); 
+            border-radius: 10px; 
+            padding: 25px; 
+            color: var(--primary);
+            box-shadow: 0 0 25px rgba(50, 230, 226, 0.2);
+            border: 1px solid rgba(50, 230, 226, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .terminal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        .prompt { color: var(--secondary); }
+        .cursor { animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        a { 
+            color: var(--primary); 
+            text-decoration: none; 
+            transition: all 0.3s;
+        }
+        a:hover { 
+            color: var(--secondary); 
+            text-shadow: 0 0 8px var(--secondary);
+        }
+        
+        .code-button { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--darker); 
+            padding: 10px 20px; 
+            border-radius: 5px; 
+            font-weight: bold;
+            border: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(50, 230, 226, 0.3);
+        }
+        
+        .code-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(50, 230, 226, 0.5);
+        }
+        
+        .section-title { 
+            border-bottom: 2px solid var(--primary); 
+            margin-bottom: 25px; 
+            padding-bottom: 10px;
+            color: var(--primary);
+            display: inline-block;
+        }
+        
+        .project-card { 
+            background-color: #141422; 
+            padding: 20px; 
+            border-radius: 8px; 
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(50, 230, 226, 0.2);
+        }
+        
+        .skill-bar {
+            height: 10px;
+            background-color: #1e1e2f;
+            border-radius: 10px;
+            margin: 10px 0 20px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .experience-item {
+            background-color: #141422;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(50, 230, 226, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(50, 230, 226, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(50, 230, 226, 0); }
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: #141422;
+            border-radius: 50%;
+            margin: 0 10px;
+            transition: all 0.3s;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary);
+            color: var(--darker);
+            transform: translateY(-5px);
+        }
+        
+        .tech-tag {
+            display: inline-block;
+            background-color: rgba(50, 230, 226, 0.1);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(50, 230, 226, 0.3);
+        }
+        
+        .feature-badge {
+            display: inline-block;
+            background-color: rgba(125, 255, 177, 0.1);
+            color: var(--secondary);
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 3px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(125, 255, 177, 0.3);
+        }
+        
+        .achievement-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(125, 255, 177, 0.1);
+            color: var(--secondary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(125, 255, 177, 0.3);
+        }
+        
+        .achievement-badge i {
+            margin-right: 8px;
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            margin: 40px 0;
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+        
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: -150px;
+            right: -150px;
+        }
+        
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary);
+            bottom: -100px;
+            left: -100px;
+        }
+        
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--accent);
+            top: 50%;
+            right: 10%;
+        }
+        
+        .project-features {
+            margin-top: 15px;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .tool-item {
+            background: rgba(50, 230, 226, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(50, 230, 226, 0.2);
+        }
+        
+        .download-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: var(--darker);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .resume-link {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .resume-link:hover {
+            color: var(--secondary) !important;
+            text-shadow: 0 0 8px var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Download Toast -->
+    <div class="download-toast" id="downloadToast">
+        <i class="fas fa-download me-2"></i>
+        <span id="toastMessage">Resume downloading...</span>
+    </div>
+
+    <!-- Floating Background Shapes -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Hero Terminal Section -->
+    <div class="container py-5 mt-4">
+        <div class="terminal">
+            <div class="prompt">$ whoami</div>
+            <p class="glow-text">&gt; Raj Gupta – Full Stack Laravel Developer (2.8 Yrs)</p>
+            <div class="prompt">$ cat skills.txt</div>
+            <p>&gt; PHP • Laravel • JavaScript • MySQL • REST APIs • Git</p>
+            <div class="prompt">$ open resume</div>
+            <p>&gt; <span class="resume-link" id="resumeLink">resume.pdf</span> <span class="badge bg-secondary ms-2 pulse">New</span></p>
+            <div class="prompt mt-4">$ _<span class="cursor">|</span></div>
+            
+            <div class="text-center mt-4">
+                <button class="code-button me-3" id="downloadCvBtn">Download CV</button>
+                <button class="code-button" id="contactBtn">Contact Me</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="container py-4">
+        <h3 class="section-title glow-text">About Me</h3>
+        <div class="row">
+            <div class="col-md-8">
+                <p>I am a passionate Laravel developer with 2+ years of experience building scalable, secure, and multilingual web applications. I specialize in creating robust backend systems with clean code and optimal performance.</p>
+                <p>My expertise includes REST APIs, modular architecture, multilingual applications, CloudFront integration, and custom CLI tools. I love solving complex problems and delivering seamless user experiences.</p>
+                
+                <div class="mt-4">
+                    <span class="achievement-badge"><i class="fas fa-rocket"></i> 15+ Projects Completed</span>
+                    <span class="achievement-badge"><i class="fas fa-code"></i> 50K+ Lines of Code</span>
+                    <span class="achievement-badge"><i class="fas fa-users"></i> 10+ Happy Clients</span>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="floating">
+                    <img src="raj.jpg" class="rounded-circle img-fluid border border-primary" alt="Profile Image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="container py-4">
+        <h3 class="section-title glow-text">Tech Stack & Skills</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between">
+                        <span>PHP & Laravel</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="95"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between">
+                        <span>JavaScript & jQuery</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="85"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between">
+                        <span>MySQL & Database Design</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="90"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between">
+                        <span>REST API Development</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="88"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between">
+                        <span>Git & Version Control</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="92"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between">
+                        <span>Problem Solving</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="90"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <h5 class="mb-3">Technologies I Work With:</h5>
+            <div>
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">Laravel</span>
+                <span class="tech-tag">CodeIgniter</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">jQuery</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">REST APIs</span>
+                <span class="tech-tag">Git</span>
+                <span class="tech-tag">Bootstrap</span>
+                <span class="tech-tag">HTML5/CSS3</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience Section -->
+    <div class="container py-4">
+        <h3 class="section-title glow-text">Professional Experience</h3>
+        
+        <div class="experience-item">
+            <h5>Laravel Developer | Loqal.AI</h5>
+            <p class="text-primary">Feb 2025 - Present</p>
+            <ul>
+                <li>Developed and maintained a centralized multilingual website supporting dynamic content and localization</li>
+                <li>Built modules for admin-controlled content updates and language switching</li>
+                <li>Collaborated with cross-functional teams to enhance SEO and scalability</li>
+            </ul>
+        </div>
+        
+        <div class="experience-item">
+            <h5>Software Engineer | Techgropse Pvt. Ltd., Noida</h5>
+            <p class="text-primary">May 2023 - Dec 2024</p>
+            <ul>
+                <li>Analyzed user stories and integrated new features with product team coordination</li>
+                <li>Built a Timesheet Management System for employee logging and manager approvals</li>
+                <li>Created role-based login for employees, managers, and admins with unique dashboards</li>
+                <li>Developed Tools Management System for efficient inventory tracking and management</li>
+                <li>Built admin tools to track project hours, approval statuses, and team performance</li>
+            </ul>
+        </div>
+        
+        <div class="experience-item">
+            <h5>Web Developer | Web Solution Pvt. Ltd., Noida</h5>
+            <p class="text-primary">Oct 2022 - Apr 2023</p>
+            <ul>
+                <li>Developed responsive and dynamic websites from scratch</li>
+                <li>Focused on high functionality and client-focused design</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Projects Section -->
+    <div class="container py-4">
+        <h3 class="section-title glow-text">Featured Projects</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="project-card">
+                    <h5>Tools Management System</h5>
+                    <p>Full-stack tool inventory platform for efficient tracking, management, and allocation of company resources.</p>
+                    <div class="project-features">
+                        <span class="feature-badge">Inventory Tracking</span>
+                        <span class="feature-badge">Tool Allocation</span>
+                        <span class="feature-badge">Maintenance Scheduling</span>
+                        <span class="feature-badge">Reporting Dashboard</span>
+                    </div>
+                    <div class="tools-grid">
+                        
+                        <div class="tool-item">
+                            <i class="fas fa-users"></i>
+                            <div>User Management</div>
+                        </div>
+                        <div class="tool-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <div>Analytics</div>
+                        </div>
+                        <div class="tool-item">
+                            <i class="fas fa-bell"></i>
+                            <div>Notifications</div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Bootstrap</span>
+                        <span class="tech-tag">jQuery</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="project-card">
+                    <h5>Core Application Platform</h5>
+                    <p>Comprehensive core application with advanced permission system, multi-admin panels, and SSO integration.</p>
+                    <div class="project-features">
+                        <span class="feature-badge">SSO Integration</span>
+                        <span class="feature-badge">Multi-admin Panels</span>
+                        <span class="feature-badge">Permission System</span>
+                        <span class="feature-badge">Role Management</span>
+                    </div>
+                    <div class="mt-3">
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">OAuth 2.0</span>
+                        <span class="tech-tag">RBAC</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="project-card">
+                    <h5>Multilingual Business Platform</h5>
+                    <p>Global business platform with multilingual support, WhatsApp integration, and real-time communication.</p>
+                    <div class="project-features">
+                        <span class="feature-badge">Multilingual Support</span>
+                        <span class="feature-badge">WhatsApp Integration</span>
+                        <span class="feature-badge">Real-time Chat</span>
+                        <span class="feature-badge">Localization</span>
+                    </div>
+                    <div class="mt-3">
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">WebSockets</span>
+                        <span class="tech-tag">WhatsApp API</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="project-card">
+                    <h5>Website Builder Platform</h5>
+                    <p>Drag-and-drop website builder with templates, custom domains, and responsive design capabilities.</p>
+                    <div class="project-features">
+                        <span class="feature-badge">Drag & Drop Builder</span>
+                        <span class="feature-badge">Template Library</span>
+                        <span class="feature-badge">Custom Domains</span>
+                        <span class="feature-badge">Responsive Design</span>
+                    </div>
+                    <div class="mt-3">
+                        <span class="tech-tag">Laravel</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Bootstrap</span>
+                        <span class="tech-tag">MySQL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="project-card">
+                    <h5>SEO Campaign Manager</h5>
+                    <p>Automated SEO and social media advertising platform with Facebook Ads, Instagram Ads integration.</p>
+                    <div class="project-features">
+                        <span class="feature-badge">Facebook Ads API</span>
+                        <span class="feature-badge">Instagram Ads</span>
+                        <span class="feature-badge">Automated Campaigns</span>
+                        <span class="feature-badge">Analytics Dashboard</span>
+                    </div>
+                    <div class="mt-3">
+                        <span class="tech-tag">CodeIgniter</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Facebook API</span>
+                        <span class="tech-tag">Chart.js</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="container py-4 mb-5">
+        <h3 class="section-title glow-text">Contact</h3>
+        <p class="text-center mb-4">Let's collaborate and build something amazing!</p>
+        
+        <div class="text-center mb-4">
+            <a href="mailto:rajgupta3xm@gmail.com" class="social-icon">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="https://github.com" class="social-icon">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/raj-3xm/" class="social-icon">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            
+        </div>
+        
+        <div class="text-center">
+            <p>Email: <a href="mailto:rajgupta3xm@gmail.com">rajgupta3xm@gmail.com</a></p>
+            <p>Phone: <a href="tel:+919102325468">+91 9102325468</a></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Resume Download Functionality
+        function downloadResume() {
+            // Create a temporary anchor element
+            const link = document.createElement('a');
+            
+            // Set the PDF file path - replace with your actual resume file path
+            link.href = 'Raj_Gupta_Resume.pdf'; // Make sure this file is in the same directory
+            
+            // Set the download attribute with filename
+            link.download = 'Raj_Gupta_Resume.pdf';
+            
+            // Append to body, click, and remove
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show download toast
+            showDownloadToast('Resume downloaded successfully!');
+        }
+
+        function showDownloadToast(message) {
+            const toast = document.getElementById('downloadToast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.style.display = 'block';
+            
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Resume download buttons
+            document.getElementById('downloadCvBtn').addEventListener('click', downloadResume);
+            document.getElementById('resumeLink').addEventListener('click', downloadResume);
+            
+            // Contact button
+            document.getElementById('contactBtn').addEventListener('click', function() {
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Animate skill bars on scroll
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const width = entry.target.getAttribute('data-width');
+                        entry.target.style.width = width + '%';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            skillBars.forEach(bar => {
+                observer.observe(bar);
+            });
+            
+            // Typewriter effect for terminal
+            const terminalText = [
+                "Raj Gupta – Full Stack Laravel Developer (2.8 Yrs)",
+                "PHP • Laravel • JavaScript • MySQL • REST APIs • Git",
+                "Type 'download resume' or click the link above",
+                "Ready for new challenges!"
+            ];
+            
+            let currentLine = 0;
+            let currentChar = 0;
+            const terminalOutput = document.querySelector('.terminal p.glow-text');
+            const cursor = document.querySelector('.cursor');
+            
+            function typeWriter() {
+                if (currentLine < terminalText.length) {
+                    if (currentChar < terminalText[currentLine].length) {
+                        if (currentChar === 0) {
+                            terminalOutput.innerHTML = "&gt; " + terminalText[currentLine].substring(0, currentChar + 1);
+                        } else {
+                            terminalOutput.innerHTML += terminalText[currentLine].charAt(currentChar);
+                        }
+                        currentChar++;
+                        setTimeout(typeWriter, 50);
+                    } else {
+                        currentLine++;
+                        currentChar = 0;
+                        if (currentLine < terminalText.length) {
+                            setTimeout(() => {
+                                terminalOutput.innerHTML += "<br>&gt; ";
+                                typeWriter();
+                            }, 500);
+                        }
+                    }
+                }
+            }
+            
+            // Start typewriter effect after a delay
+            setTimeout(typeWriter, 1000);
+        });
+    </script>
+</body>
+</html>
